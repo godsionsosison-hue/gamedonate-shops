@@ -1,0 +1,131 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --success-color: #4cc9f0;
+    --dark-color: #1a1a2e;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.95);
+    min-height: 100vh;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.navbar {
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+}
+
+.game-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.game-card img {
+    height: 150px;
+    object-fit: cover;
+}
+
+.balance-card {
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(135deg, #00b09b, #96c93d) !important;
+}
+
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+}
+
+.btn-outline-primary {
+    border-radius: 10px;
+    padding: 10px 25px;
+}
+
+.donate-option {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.donate-option:hover {
+    transform: scale(1.02);
+}
+
+.stat-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin: 5px 0;
+}
+
+.avatar {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.welcome-section {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.games-section {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.suggest-section {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        border-radius: 10px;
+    }
+    
+    .game-card {
+        margin-bottom: 15px;
+    }
+}

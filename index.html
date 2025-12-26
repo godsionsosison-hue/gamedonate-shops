@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameDonate Shop | Магазин доната в игры</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">🎮 GameDonate</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link" onclick="showProfile()">👤 Профиль</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link" onclick="showTopUp()">💰 Пополнить</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link" onclick="showSupport()">🆘 Поддержка</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Основной контент -->
+        <div id="mainContent">
+            <!-- Приветствие -->
+            <div class="welcome-section text-center mb-5">
+                <h1 class="display-6">🎮 Магазин доната в игры</h1>
+                <p class="lead">Покупайте голду, кристаллы, донат-валюту для ваших любимых игр</p>
+                <div class="balance-card card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Ваш баланс</h5>
+                        <h2 class="card-text" id="balance">0 ₽</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Игры -->
+            <div class="games-section mb-5">
+                <h3 class="mb-4">🎯 Популярные игры</h3>
+                <div class="row" id="gamesList">
+                    <!-- Игры будут загружены через JavaScript -->
+                </div>
+            </div>
+
+            <!-- Предложить вариант -->
+            <div class="suggest-section text-center mb-5">
+                <button class="btn btn-outline-primary btn-lg" onclick="showSuggestion()">
+                    💡 Предложить вариант доната
+                </button>
+            </div>
+        </div>
+
+        <!-- Модальные окна -->
+        <div id="modals">
+            <!-- Модалка профиля -->
+            <div class="modal fade" id="profileModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">👤 Профиль</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="user-info mb-3">
+                                <div class="avatar bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px;">
+                                    👤
+                                </div>
+                                <h4 class="mt-2" id="userName">Пользователь</h4>
+                            </div>
+                            <div class="stats">
+                                <div class="stat-item d-flex justify-content-between mb-2">
+                                    <span>Баланс:</span>
+                                    <strong id="modalBalance">0 ₽</strong>
+                                </div>
+                                <div class="stat-item d-flex justify-content-between mb-2">
+                                    <span>Покупок:</span>
+                                    <strong id="purchasesCount">0</strong>
+                                </div>
+                                <div class="stat-item d-flex justify-content-between">
+                                    <span>Статус:</span>
+                                    <span class="badge bg-success">Новичок</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модалка пополнения -->
+            <div class="modal fade" id="topUpModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">💰 Пополнение баланса</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Сумма пополнения (₽)</label>
+                                <input type="number" class="form-control" id="topUpAmount" value="100" min="10" max="10000">
+                            </div>
+                            <div class="payment-methods mb-3">
+                                <h6>Способ оплаты:</h6>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="cardPayment" checked>
+                                    <label class="form-check-label" for="cardPayment">
+                                        💳 Банковская карта
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="cryptoPayment">
+                                    <label class="form-check-label" for="cryptoPayment">
+                                        ₿ Криптовалюта
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" onclick="processTopUp()">
+                                Пополнить <span id="topUpSum">100</span> ₽
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модалка поддержки -->
+            <div class="modal fade" id="supportModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">🆘 Поддержка</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Ваш вопрос</label>
+                                <textarea class="form-control" id="supportQuestion" rows="3" placeholder="Опишите вашу проблему..."></textarea>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="sendSupportRequest()">
+                                Отправить вопрос
+                            </button>
+                            <hr>
+                            <div class="contact-info">
+                                <p><strong>Контакты:</strong></p>
+                                <p>📧 Email: support@gamedonate.ru</p>
+                                <p>📱 Telegram: @GameDonateSupport</p>
+                                <p>⏰ Время работы: 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модалка предложения -->
+            <div class="modal fade" id="suggestionModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">💡 Предложить вариант доната</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Название игры</label>
+                                <input type="text" class="form-control" id="suggestionGame" placeholder="Например: World of Warcraft">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Что хотите купить?</label>
+                                <input type="text" class="form-control" id="suggestionItem" placeholder="Например: голда, кристаллы, премиум аккаунт">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Примерная стоимость (₽)</label>
+                                <input type="number" class="form-control" id="suggestionPrice" placeholder="1000">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Ваш контакт для обратной связи (необязательно)</label>
+                                <input type="text" class="form-control" id="suggestionContact" placeholder="@username или email">
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="submitSuggestion()">
+                                Отправить предложение
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
